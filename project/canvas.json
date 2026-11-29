@@ -1,0 +1,108 @@
+{
+  "v": 3,
+  "attachments": {},
+  "createdOnFiles": {
+    "at": "2026-11-19T15:16:35Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "title": "Ashoka AMS Dashboard",
+  "boards": {
+    "Main.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 1460,
+      "title": "1 \u00b7 Today",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Timetable.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "2 \u00b7 Schedule: Weekly timetable",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Calendar.dc.html": {
+      "x": 3040,
+      "y": 0,
+      "w": 1440,
+      "h": 1500,
+      "title": "3 \u00b7 Schedule: Academic calendar",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Catalogue.dc.html": {
+      "x": 4560,
+      "y": 0,
+      "w": 1440,
+      "h": 1300,
+      "title": "4 \u00b7 Registration: Course Catalogue",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Spaces.dc.html": {
+      "x": 6080,
+      "y": 0,
+      "w": 1440,
+      "h": 1100,
+      "title": "5 \u00b7 Space Booking (view only)",
+      "expand": "fill",
+      "is_interactive": true
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Timetable.dc.html",
+    "Calendar.dc.html",
+    "Catalogue.dc.html",
+    "Spaces.dc.html"
+  ],
+  "notes": {
+    "t1": {
+      "x": 0,
+      "y": -300,
+      "text": "Ashoka AMS redesign: review set",
+      "kind": "title1",
+      "maxW": 7520,
+      "w": 240
+    },
+    "n1": {
+      "x": 7600,
+      "y": 0,
+      "w": 420,
+      "size": 24,
+      "fill": "gray",
+      "text": "Why it looks like this\n\nFlat sidebar, 9 task-named destinations, no submenus, never scrolls: depth costs memory, breadth does not (Larson & Czerwinski 1998; working memory is about 3 to 5 chunks, Cowan 2010).\n\nToday answers three questions: where do I need to be, what is due, is anything wrong.\n\nAttendance per course as a progress bar: classes attended (present or late) out of classes marked. Ashoka allows 3 undocumented absences per course; past that the bar turns amber.\n\nAshoka jaali (traced from the campus screens): sidebar and the veil over grades. Brick as structure: the red sidebar and the term-week bricks."
+    },
+    "n2": {
+      "x": 7600,
+      "y": 640,
+      "w": 420,
+      "size": 24,
+      "fill": "yellow",
+      "text": "Brand\n\nAshoka Red PANTONE 200 C #C4122F: sidebar, used absences, past weeks, key dates.\nAshoka Blue PANTONE 540 C #0D3862: page titles, links, buttons.\nNeutrals: brand beige #F7EBD3 / #FBF3DF, cool grey #6D7F89, blue grey #7F93A0, misty grey #C9D4DB.\nType: Open Sans, Georgia for page titles.\n\nLight mode only: Ashoka Red on near-black measures about 3.1:1, below the 4.5:1 needed for text.\n\nSample data throughout. To confirm: does L (late) count as present; official reversed logo file."
+    },
+    "n3": {
+      "x": 7600,
+      "y": 1180,
+      "w": 420,
+      "size": 24,
+      "fill": "blue",
+      "text": "For reviewers\n\nPress Play on any screen. Links work between Today, Schedule, Registration and Space Booking.\n\nTry: the name at the bottom of the sidebar (switch to Teaching staff), Show grades on Today, expanding a course in the catalogue, and the Open now / Booked now filters in Space Booking.\n\nSpace Booking is view only: no booking can be made from the dashboard.\n\nAll names, courses, dates and numbers are sample data."
+    }
+  },
+  "noteOrder": [
+    "t1",
+    "n1",
+    "n2",
+    "n3"
+  ]
+}

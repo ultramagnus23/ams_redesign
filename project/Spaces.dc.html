@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ashoka AMS, Space Booking</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.root{--red:#C4122F;--red-deep:#9E0E26;--blue:#0D3862;--blue-deep:#092847;--beige:#F7EBD3;--beige-2:#FBF3DF;--cool:#6D7F89;--bluegrey:#7F93A0;--misty:#C9D4DB;--ground:#F4F6F8;--surface:#FFFFFF;--sunk:#EEF2F5;--line:#DDE4E9;--ctl:#7F93A0;--ink:#1A2530;--mut:#56656E;--ok:#2F6B3A;--warn:#8A5A00;--warn-bg:#FBF3DF;--todo-bg:#E6EDF4;font-family:'Open Sans',system-ui,sans-serif;font-variant-numeric:tabular-nums;background:var(--ground);color:var(--ink);font-size:14px;line-height:1.5}
+.serif{font-family:Georgia,'Times New Roman',serif}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+.nav{display:flex;align-items:center;gap:12px;height:40px;padding:0 12px;border-radius:6px;color:rgba(255,255,255,.86);font-size:14px;font-weight:500;text-decoration:none}
+.nav:hover{background:rgba(0,0,0,.14);color:#fff;text-decoration:none}
+.nav-on{background:#fff;color:var(--red);font-weight:700}
+.nav-on:hover{background:#fff;color:var(--red)}
+.btn{font:inherit;font-size:13.5px;font-weight:600;border-radius:6px;padding:0 14px;height:36px;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;border:1px solid var(--ctl);background:var(--surface);color:var(--blue);text-decoration:none;white-space:nowrap;box-sizing:border-box}
+.btn:hover{background:var(--sunk);text-decoration:none}
+.btn:active{transform:translateY(1px)}
+.btn-p{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn-p:hover{background:var(--blue-deep)}
+.btn-sm{height:30px;font-size:12.5px;padding:0 10px}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.side a:focus-visible,.side input:focus-visible,.side button:focus-visible{outline-color:#fff}
+.seg{font:inherit;font-size:13px;font-weight:600;height:32px;padding:0 12px;border:0;border-radius:5px;background:transparent;color:var(--mut);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.seg-on{background:var(--surface);color:var(--blue);box-shadow:0 0 0 1px var(--line)}
+.trow:hover{background:var(--sunk)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px}
+.h2{margin:0;font-size:15px;font-weight:700;color:var(--ink)}
+.g12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}
+.s4{grid-column:span 4}.s5{grid-column:span 5}.s7{grid-column:span 7}.s8{grid-column:span 8}.s12{grid-column:span 12}
+.chk{display:flex;align-items:center;gap:10px;font-size:13.5px;padding:5px 0;cursor:pointer}
+.chk input{width:16px;height:16px;accent-color:var(--blue);margin:0}
+@media (max-width:1100px){.s4,.s5,.s7,.s8{grid-column:span 12}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</helmet>
+<div class="root" style="min-height: 100vh; display: flex; flex-wrap: wrap">
+<aside class="side" aria-label="Main menu" style="flex: 0 0 240px; background: var(--red); color: #fff; display: flex; flex-direction: column; height: 100vh; max-height: 920px; min-height: 660px; position: relative; overflow: hidden">
+  <div style="display: flex; align-items: center; gap: 10px; padding: 20px 20px 16px">
+    <svg width="32" height="32" viewBox="-50 -50 100 100" role="img" aria-label="Ashoka University logo (stand-in, use the official reversed file)"><g fill="none" stroke="#fff" stroke-width="2.6"><circle cx="22" cy="0" r="22"></circle><circle cx="19.05" cy="11" r="22"></circle><circle cx="11" cy="19.05" r="22"></circle><circle cx="0" cy="22" r="22"></circle><circle cx="-11" cy="19.05" r="22"></circle><circle cx="-19.05" cy="11" r="22"></circle><circle cx="-22" cy="0" r="22"></circle><circle cx="-19.05" cy="-11" r="22"></circle><circle cx="-11" cy="-19.05" r="22"></circle><circle cx="0" cy="-22" r="22"></circle><circle cx="11" cy="-19.05" r="22"></circle><circle cx="19.05" cy="-11" r="22"></circle></g></svg>
+    <div style="display: flex; flex-direction: column; line-height: 1">
+      <span style="font-size: 20px; font-weight: 700; letter-spacing: -0.01em">ashoka</span>
+      <span style="font-size: 8.5px; font-weight: 600; letter-spacing: 0.32em; margin-top: 3px; opacity: 0.9">UNIVERSITY</span>
+    </div>
+  </div>
+  <div style="padding: 0 12px 12px">
+    <label style="display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 10px; border-radius: 6px; background: rgba(0,0,0,.16); color: rgba(255,255,255,.85)">
+      <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+      <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Find a page</span>
+      <input type="search" placeholder="Find a page" style="flex: 1; min-width: 0; border: 0; background: transparent; font: inherit; font-size: 13.5px; color: #fff; outline: none">
+      <kbd style="font: inherit; font-size: 11px; font-weight: 600; padding: 0 5px; border: 1px solid rgba(255,255,255,.35); border-radius: 4px">/</kbd>
+    </label>
+  </div>
+  <nav style="padding: 0 12px; display: flex; flex-direction: column; gap: 2px">
+    <sc-for list="{{nav}}" as="n" hint-placeholder-count="9">
+      <a class="{{n.cls}}" href="{{n.href}}" aria-current="{{n.current}}">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="{{n.icon}}"></path></svg>
+        <span style="flex: 1">{{n.label}}</span>
+        <sc-if value="{{n.badge}}" hint-placeholder-val="{{ false }}"><span style="font-size: 11.5px; font-weight: 700; min-width: 20px; height: 20px; padding: 0 6px; box-sizing: border-box; border-radius: 10px; background: {{n.badgeBg}}; color: {{n.badgeFg}}; display: inline-flex; align-items: center; justify-content: center">{{n.badge}}</span></sc-if>
+      </a>
+    </sc-for>
+  </nav>
+  <div aria-hidden="true" style="flex: 1 1 0; min-height: 0; margin-top: 16px; position: relative; overflow: hidden">
+    <svg width="100%" height="100%" style="position: absolute; inset: 0">
+      <defs>
+        <pattern id="sideJali" width="44" height="44" patternUnits="userSpaceOnUse" viewBox="0 0 80 80">
+          <g id="sideJaliT" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="1.4" stroke-linecap="square">
+            <path d="M0 0H40V40H0Z"></path>
+            <path d="M40 40L0 4M40 40L0 14M40 40L0 26M40 40L6 0M40 40L18 0M40 40L30 0M0 26L14 40M6 0L0 4"></path>
+            <path d="M40 40L0 40M40 40L40 0"></path>
+          </g>
+          <use href="#sideJaliT" transform="translate(80 0) scale(-1 1)"></use>
+          <use href="#sideJaliT" transform="translate(0 80) scale(1 -1)"></use>
+          <use href="#sideJaliT" transform="translate(80 80) scale(-1 -1)"></use>
+        </pattern>
+        <linearGradient id="sideFade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"></stop><stop offset="0.5" stop-color="#fff" stop-opacity="1"></stop></linearGradient>
+        <mask id="sideMask"><rect width="100%" height="100%" fill="url(#sideFade)"></rect></mask>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#sideJali)" mask="url(#sideMask)"></rect>
+    </svg>
+  </div>
+  <div style="padding: 8px 12px 12px; background: var(--red); position: relative">
+    <sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}">
+      <div role="menu" aria-label="Switch profile" style="position: absolute; left: 12px; right: 12px; bottom: 64px; background: #fff; color: var(--ink); border-radius: 8px; box-shadow: 0 8px 24px rgba(26,37,48,.22); padding: 6px; z-index: 2">
+        <div style="font-size: 12px; color: var(--mut); padding: 6px 10px 4px">View AMS as</div>
+        <sc-for list="{{profiles}}" as="p" hint-placeholder-count="2">
+          <button role="menuitemradio" aria-checked="{{p.checked}}" onClick="{{p.pick}}" style="width: 100%; display: flex; align-items: center; gap: 10px; border: 0; background: {{p.bg}}; border-radius: 6px; padding: 8px 10px; font: inherit; text-align: left; cursor: pointer; color: var(--ink)">
+            <span style="flex: 1; line-height: 1.3"><span style="display: block; font-size: 13.5px; font-weight: 600">{{p.label}}</span><span style="display: block; font-size: 12px; color: var(--mut)">{{p.sub}}</span></span>
+            <sc-if value="{{p.on}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if>
+          </button>
+        </sc-for>
+        <div style="border-top: 1px solid var(--line); margin: 6px 0 0; padding: 6px 4px 2px"><a href="#" style="display: block; padding: 6px; font-size: 13px">Profile</a><a href="#" style="display: block; padding: 6px; font-size: 13px">Sign out</a></div>
+      </div>
+    </sc-if>
+    <button onClick="{{toggleMenu}}" aria-haspopup="menu" aria-expanded="{{menuOpen}}" style="width: 100%; display: flex; align-items: center; gap: 10px; padding: 10px; border: 0; border-top: 1px solid rgba(255,255,255,.22); background: transparent; color: #fff; font: inherit; text-align: left; cursor: pointer; border-radius: 0">
+      <span aria-hidden="true" style="width: 32px; height: 32px; border-radius: 6px; background: #fff; color: var(--red); display: grid; place-items: center; font-weight: 700; font-size: 12px; flex: 0 0 auto">{{initials}}</span>
+      <span style="flex: 1; min-width: 0; line-height: 1.25">
+        <span style="display: block; font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{student.name}}</span>
+        <span style="display: block; font-size: 12px; opacity: 0.88">{{roleLabel}}</span>
+      </span>
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9l4-4 4 4M8 15l4 4 4-4"></path></svg>
+    </button>
+  </div>
+</aside>
+<main style="flex: 999 1 560px; min-width: 0; padding: 28px 32px 48px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px; max-width: 1360px">
+  <header style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap">
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <h1 class="serif" style="margin: 0; font-size: 30px; line-height: 1.15; font-weight: 700; color: var(--blue)">Space Booking</h1>
+      <span style="font-size: 13.5px; color: var(--mut)">Thursday, 19 November · now 11:15 · {{openCount}} open, {{bookedCount}} booked right now</span>
+    </div>
+    <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap">
+      <div role="tablist" aria-label="Show" style="display: inline-flex; gap: 2px; padding: 3px; background: var(--sunk); border-radius: 7px">
+        <sc-for list="{{filters}}" as="f" hint-placeholder-count="3">
+          <button class="{{f.cls}}" role="tab" aria-selected="{{f.sel}}" onClick="{{f.pick}}">{{f.label}}<span style="font-size: 11.5px; font-weight: 600; color: var(--mut)">{{f.n}}</span></button>
+        </sc-for>
+      </div>
+      <div role="tablist" aria-label="Building" style="display: inline-flex; gap: 2px; padding: 3px; background: var(--sunk); border-radius: 7px">
+        <sc-for list="{{blds}}" as="b" hint-placeholder-count="5">
+          <button class="{{b.cls}}" role="tab" aria-selected="{{b.sel}}" onClick="{{b.pick}}">{{b.label}}</button>
+        </sc-for>
+      </div>
+    </div>
+  </header>
+
+  <div role="note" style="display: flex; gap: 10px; align-items: center; padding: 10px 14px; border-radius: 8px; background: var(--beige-2); border: 1px solid #EADFC6; font-size: 13px">
+    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8h.01"></path></svg>
+    <span>This view shows availability only. Bookings are made through the official AMS booking system.</span>
+  </div>
+
+  <section aria-label="Room availability today" class="card" style="overflow: hidden">
+    <div style="overflow-x: auto">
+      <div role="table" style="min-width: 980px">
+        <div role="row" style="display: grid; grid-template-columns: 260px repeat(12, minmax(0,1fr)); background: var(--sunk); border-bottom: 1px solid var(--line); position: relative">
+          <span role="columnheader" style="padding: 10px 16px; font-size: 12.5px; font-weight: 700">Room</span>
+          <sc-for list="{{hours}}" as="h" hint-placeholder-count="12">
+            <span role="columnheader" style="padding: 10px 0 10px 6px; font-size: 12px; color: {{h.fg}}; font-weight: {{h.weight}}; border-left: 1px solid var(--line)">{{h.label}}</span>
+          </sc-for>
+        </div>
+        <sc-for list="{{rooms}}" as="r" hint-placeholder-count="10">
+          <div role="row" class="trow" style="display: grid; grid-template-columns: 260px repeat(24, minmax(0,1fr)); border-bottom: 1px solid var(--line); min-height: 58px">
+            <div role="rowheader" style="padding: 9px 16px; display: flex; flex-direction: column; justify-content: center; gap: 2px; grid-column: 1 / 2">
+              <span style="display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600">{{r.name}}</span>
+              <span style="font-size: 12px; color: var(--mut)">{{r.where}} · seats {{r.cap}}</span>
+              <span style="display: inline-flex; align-self: flex-start; align-items: center; gap: 6px; height: 20px; padding: 0 7px; border-radius: 4px; font-size: 11.5px; font-weight: 700; background: {{r.nowBg}}; color: {{r.nowFg}}">{{r.now}}</span>
+            </div>
+            <sc-for list="{{r.blocks}}" as="b" hint-placeholder-count="3">
+              <div role="cell" style="grid-column: {{b.col}}; padding: 6px 2px; display: flex; align-items: stretch; position: relative">
+                <div style="flex: 1; border-radius: 5px; padding: 5px 8px; background: {{b.bg}}; border: {{b.border}}; color: {{b.fg}}; display: flex; flex-direction: column; justify-content: center; min-width: 0; overflow: hidden">
+                  <span style="font-size: 11.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{b.label}}</span>
+                  <span style="font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: 0.9">{{b.time}}</span>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+    <div style="display: flex; gap: 18px; padding: 12px 16px; font-size: 12.5px; color: var(--mut); border-top: 1px solid var(--line); flex-wrap: wrap; align-items: center">
+      <span style="display: inline-flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 14px; height: 10px; border-radius: 2px; background: var(--blue)"></span>Booked</span>
+      <span style="display: inline-flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 14px; height: 10px; border-radius: 2px; background: #E7F2EA; border: 1px solid #B9D8C1"></span>Open</span>
+      <span style="display: inline-flex; align-items: center; gap: 6px"><span aria-hidden="true" style="font-weight: 700; color: var(--red)">11:00</span>Current hour</span>
+      <span style="margin-left: auto">Showing 08:00 to 20:00 · {{shown}} of 10 rooms</span>
+    </div>
+  </section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 1100}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var ACTIVE = 'spaces'; var BADGE = '3'; var STUDENT = { name: 'Aanya Sharma', id: '1020250417' };
+
+    var self = this;
+    var st = this.state || {};
+    var ICON = {
+      today: 'M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z',
+      schedule: 'M4 5h16v15H4zM4 9h16M8 3v4M16 3v4M8 13h3M13 13h3M8 16.5h3',
+      attendance: 'M4 6h4v4H4zM10 6h4v4h-4zM16 6h4v4h-4zM4 14h4v4H4zM10 14h4v4h-4zM16 14l4 4M20 14l-4 4',
+      courses: 'M4 4.5A1.5 1.5 0 0 1 5.5 3H20v15H5.5A1.5 1.5 0 0 0 4 19.5zM4 19.5A1.5 1.5 0 0 0 5.5 21H20v-3',
+      registration: 'M12 8v8M8 12h8M4 4h16v16H4z',
+      grades: 'M4 20V10M10 20V4M16 20v-7M22 20H2',
+      requests: 'M4 4h16v12H8l-4 4zM8 9h8M8 12h5',
+      spaces: 'M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6',
+      profile: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0'
+    };
+    var NAV = [['today', 'Today', 'Main.dc.html'], ['schedule', 'Schedule', 'Timetable.dc.html'], ['attendance', 'Attendance', '#'], ['courses', 'Courses', '#'], ['registration', 'Registration', 'Catalogue.dc.html'], ['grades', 'Grades & degree', '#'], ['requests', 'Requests & help', '#'], ['spaces', 'Space Booking', 'Spaces.dc.html'], ['profile', 'Profile', '#']];
+    var role = st.role || 'student';
+    var nav = NAV.map(function (n) {
+      var on = n[0] === ACTIVE;
+      var badge = (n[0] === 'today' && BADGE) ? BADGE : false;
+      return { label: n[1], href: n[2], icon: ICON[n[0]], cls: on ? 'nav nav-on' : 'nav', current: on ? 'page' : 'false', badge: badge, badgeBg: on ? 'var(--red)' : '#fff', badgeFg: on ? '#fff' : 'var(--red)' };
+    });
+    var profiles = [
+      { id: 'student', label: 'Student', sub: 'UG 2025 · Computer Science' },
+      { id: 'ta', label: 'Teaching staff', sub: 'UGTA · CS-1101, Monsoon 2026' }
+    ].map(function (p) {
+      var on = p.id === role;
+      return Object.assign({}, p, { on: on, checked: on ? 'true' : 'false', bg: on ? 'var(--sunk)' : 'transparent', pick: function () { self.setState({ role: p.id, menuOpen: false }); } });
+    });
+    var shell = {
+      nav: nav, profiles: profiles,
+      menuOpen: !!st.menuOpen,
+      toggleMenu: function () { self.setState({ menuOpen: !st.menuOpen }); },
+      roleLabel: role === 'ta' ? 'Teaching staff view' : 'Student view',
+      student: STUDENT,
+      initials: STUDENT.name.split(' ').map(function (s) { return s.charAt(0); }).join('').slice(0, 2).toUpperCase()
+    };
+
+    var NOW = 11.25;
+    var ROOMS = [
+      { name: 'AC-01 · 004', b: 'AC-01', where: 'Academic Block 1', cap: 60, bk: [[8.5, 10, 'Class'], [13.5, 15, 'Class'], [15.17, 16.67, 'Class']] },
+      { name: 'AC-01 · 112', b: 'AC-01', where: 'Academic Block 1', cap: 30, bk: [[10.17, 11.67, 'Class'], [17, 19, 'Club meeting']] },
+      { name: 'AC-02 · 210', b: 'AC-02', where: 'Academic Block 2', cap: 40, bk: [[11.67, 13.17, 'Class'], [14, 16, 'Workshop']] },
+      { name: 'AC-02 · Seminar Room 1', b: 'AC-02', where: 'Academic Block 2', cap: 20, bk: [[9, 12, 'Departmental meeting']] },
+      { name: 'AC-03 · 301', b: 'AC-03', where: 'Academic Block 3', cap: 50, bk: [[13.5, 15, 'Class']] },
+      { name: 'AC-04 · 102', b: 'AC-04', where: 'Academic Block 4', cap: 45, bk: [[10.17, 11.67, 'Class'], [16, 18, 'Guest lecture']] },
+      { name: 'AC-04 · Seminar Room 3', b: 'AC-04', where: 'Academic Block 4', cap: 24, bk: [[11, 14, 'Thesis defence']] },
+      { name: 'Library Group Study 2', b: 'Library', where: 'Library, 1st floor', cap: 8, bk: [[18, 20, 'Study group']] },
+      { name: 'Library Group Study 4', b: 'Library', where: 'Library, 1st floor', cap: 8, bk: [[9, 11, 'Study group'], [12, 13, 'Study group']] },
+      { name: 'Amphitheatre', b: 'Outdoor', where: 'Central lawns', cap: 200, bk: [[17.5, 20, 'Society event']] }
+    ];
+    var fmt = function (h) { var hh = Math.floor(h), mm = Math.round((h - hh) * 60); return (hh < 10 ? '0' : '') + hh + ':' + (mm < 10 ? '0' : '') + mm; };
+    var col = function (h) { return 2 + Math.round((h - 8) * 2); };
+    var bookedNow = function (r) { return r.bk.some(function (k) { return k[0] <= NOW && NOW < k[1]; }); };
+    var show = st.show || 'All';
+    var bld = st.bld || 'All';
+    var openCount = ROOMS.filter(function (r) { return !bookedNow(r); }).length;
+    var bookedCount = ROOMS.length - openCount;
+    var filters = [['All', ROOMS.length], ['Open now', openCount], ['Booked now', bookedCount]].map(function (f) {
+      var on = f[0] === show;
+      return { label: f[0], n: f[1], cls: on ? 'seg seg-on' : 'seg', sel: on ? 'true' : 'false', pick: function () { self.setState({ show: f[0] }); } };
+    });
+    var blds = ['All', 'AC-01', 'AC-02', 'AC-03', 'AC-04', 'Library'].map(function (b) {
+      var on = b === bld;
+      return { label: b === 'All' ? 'All buildings' : b, cls: on ? 'seg seg-on' : 'seg', sel: on ? 'true' : 'false', pick: function () { self.setState({ bld: b }); } };
+    });
+    var hours = []; for (var h = 8; h < 20; h++) hours.push({ label: fmt(h), fg: (h === 11) ? 'var(--red)' : 'var(--mut)', weight: (h === 11) ? '700' : '400' });
+    var rooms = ROOMS.filter(function (r) {
+      var b = bookedNow(r);
+      return (bld === 'All' || r.b === bld) && (show === 'All' || (show === 'Open now' ? !b : b));
+    }).map(function (r) {
+      var now = bookedNow(r);
+      var blocks = [];
+      var sorted = r.bk.slice().sort(function (a, b) { return a[0] - b[0]; });
+      var cur = 8;
+      sorted.forEach(function (k) {
+        if (k[0] - cur >= 0.5) blocks.push({ col: col(cur) + ' / ' + col(k[0]), label: 'Open', time: fmt(cur) + '-' + fmt(k[0]), bg: '#E7F2EA', border: '1px solid #B9D8C1', fg: 'var(--ok)' });
+        blocks.push({ col: col(k[0]) + ' / ' + col(k[1]), label: 'Booked · ' + k[2], time: fmt(k[0]) + '-' + fmt(k[1]), bg: 'var(--blue)', border: '1px solid var(--blue)', fg: '#fff' });
+        cur = k[1];
+      });
+      if (20 - cur >= 0.5) blocks.push({ col: col(cur) + ' / ' + col(20), label: 'Open', time: fmt(cur) + '-20:00', bg: '#E7F2EA', border: '1px solid #B9D8C1', fg: 'var(--ok)' });
+      var until = now ? sorted.filter(function (k) { return k[0] <= NOW && NOW < k[1]; })[0][1] : (sorted.filter(function (k) { return k[0] > NOW; })[0] || [20])[0];
+      return { name: r.name, where: r.where, cap: r.cap, blocks: blocks,
+        now: (now ? 'Booked until ' : 'Open until ') + fmt(until),
+        nowBg: now ? 'var(--sunk)' : '#E7F2EA', nowFg: now ? 'var(--mut)' : 'var(--ok)' };
+    });
+    return Object.assign(shell, { filters: filters, blds: blds, hours: hours, rooms: rooms, openCount: openCount, bookedCount: bookedCount, shown: rooms.length });
+  }
+}
+</script>
+</body>
+</html>

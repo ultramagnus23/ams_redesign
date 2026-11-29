@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ashoka AMS, Today</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.root{--red:#C4122F;--red-deep:#9E0E26;--blue:#0D3862;--blue-deep:#092847;--beige:#F7EBD3;--beige-2:#FBF3DF;--cool:#6D7F89;--bluegrey:#7F93A0;--misty:#C9D4DB;--ground:#F4F6F8;--surface:#FFFFFF;--sunk:#EEF2F5;--line:#DDE4E9;--ctl:#7F93A0;--ink:#1A2530;--mut:#56656E;--ok:#2F6B3A;--warn:#8A5A00;--warn-bg:#FBF3DF;--todo-bg:#E6EDF4;font-family:'Open Sans',system-ui,sans-serif;font-variant-numeric:tabular-nums;background:var(--ground);color:var(--ink);font-size:14px;line-height:1.5}
+.serif{font-family:Georgia,'Times New Roman',serif}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+.nav{display:flex;align-items:center;gap:12px;height:40px;padding:0 12px;border-radius:6px;color:rgba(255,255,255,.86);font-size:14px;font-weight:500;text-decoration:none}
+.nav:hover{background:rgba(0,0,0,.14);color:#fff;text-decoration:none}
+.nav-on{background:#fff;color:var(--red);font-weight:700}
+.nav-on:hover{background:#fff;color:var(--red)}
+.btn{font:inherit;font-size:13.5px;font-weight:600;border-radius:6px;padding:0 14px;height:36px;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;border:1px solid var(--ctl);background:var(--surface);color:var(--blue);text-decoration:none;white-space:nowrap;box-sizing:border-box}
+.btn:hover{background:var(--sunk);text-decoration:none}
+.btn:active{transform:translateY(1px)}
+.btn-p{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn-p:hover{background:var(--blue-deep)}
+.btn-sm{height:30px;font-size:12.5px;padding:0 10px}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.side a:focus-visible,.side input:focus-visible,.side button:focus-visible{outline-color:#fff}
+.seg{font:inherit;font-size:13px;font-weight:600;height:32px;padding:0 12px;border:0;border-radius:5px;background:transparent;color:var(--mut);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.seg-on{background:var(--surface);color:var(--blue);box-shadow:0 0 0 1px var(--line)}
+.trow:hover{background:var(--sunk)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px}
+.h2{margin:0;font-size:15px;font-weight:700;color:var(--ink)}
+.g12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}
+.s4{grid-column:span 4}.s5{grid-column:span 5}.s7{grid-column:span 7}.s8{grid-column:span 8}.s12{grid-column:span 12}
+.chk{display:flex;align-items:center;gap:10px;font-size:13.5px;padding:5px 0;cursor:pointer}
+.chk input{width:16px;height:16px;accent-color:var(--blue);margin:0}
+@media (max-width:1100px){.s4,.s5,.s7,.s8{grid-column:span 12}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</helmet>
+<div class="root" style="min-height: 100vh; display: flex; flex-wrap: wrap">
+<aside class="side" aria-label="Main menu" style="flex: 0 0 240px; background: var(--red); color: #fff; display: flex; flex-direction: column; height: 100vh; max-height: 920px; min-height: 660px; position: relative; overflow: hidden">
+  <div style="display: flex; align-items: center; gap: 10px; padding: 20px 20px 16px">
+    <svg width="32" height="32" viewBox="-50 -50 100 100" role="img" aria-label="Ashoka University logo (stand-in, use the official reversed file)"><g fill="none" stroke="#fff" stroke-width="2.6"><circle cx="22" cy="0" r="22"></circle><circle cx="19.05" cy="11" r="22"></circle><circle cx="11" cy="19.05" r="22"></circle><circle cx="0" cy="22" r="22"></circle><circle cx="-11" cy="19.05" r="22"></circle><circle cx="-19.05" cy="11" r="22"></circle><circle cx="-22" cy="0" r="22"></circle><circle cx="-19.05" cy="-11" r="22"></circle><circle cx="-11" cy="-19.05" r="22"></circle><circle cx="0" cy="-22" r="22"></circle><circle cx="11" cy="-19.05" r="22"></circle><circle cx="19.05" cy="-11" r="22"></circle></g></svg>
+    <div style="display: flex; flex-direction: column; line-height: 1">
+      <span style="font-size: 20px; font-weight: 700; letter-spacing: -0.01em">ashoka</span>
+      <span style="font-size: 8.5px; font-weight: 600; letter-spacing: 0.32em; margin-top: 3px; opacity: 0.9">UNIVERSITY</span>
+    </div>
+  </div>
+  <div style="padding: 0 12px 12px">
+    <label style="display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 10px; border-radius: 6px; background: rgba(0,0,0,.16); color: rgba(255,255,255,.85)">
+      <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+      <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Find a page</span>
+      <input type="search" placeholder="Find a page" style="flex: 1; min-width: 0; border: 0; background: transparent; font: inherit; font-size: 13.5px; color: #fff; outline: none">
+      <kbd style="font: inherit; font-size: 11px; font-weight: 600; padding: 0 5px; border: 1px solid rgba(255,255,255,.35); border-radius: 4px">/</kbd>
+    </label>
+  </div>
+  <nav style="padding: 0 12px; display: flex; flex-direction: column; gap: 2px">
+    <sc-for list="{{nav}}" as="n" hint-placeholder-count="9">
+      <a class="{{n.cls}}" href="{{n.href}}" aria-current="{{n.current}}">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="{{n.icon}}"></path></svg>
+        <span style="flex: 1">{{n.label}}</span>
+        <sc-if value="{{n.badge}}" hint-placeholder-val="{{ false }}"><span style="font-size: 11.5px; font-weight: 700; min-width: 20px; height: 20px; padding: 0 6px; box-sizing: border-box; border-radius: 10px; background: {{n.badgeBg}}; color: {{n.badgeFg}}; display: inline-flex; align-items: center; justify-content: center">{{n.badge}}</span></sc-if>
+      </a>
+    </sc-for>
+  </nav>
+  <div aria-hidden="true" style="flex: 1 1 0; min-height: 0; margin-top: 16px; position: relative; overflow: hidden">
+    <svg width="100%" height="100%" style="position: absolute; inset: 0">
+      <defs>
+        <pattern id="sideJali" width="44" height="44" patternUnits="userSpaceOnUse" viewBox="0 0 80 80">
+          <g id="sideJaliT" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="1.4" stroke-linecap="square">
+            <path d="M0 0H40V40H0Z"></path>
+            <path d="M40 40L0 4M40 40L0 14M40 40L0 26M40 40L6 0M40 40L18 0M40 40L30 0M0 26L14 40M6 0L0 4"></path>
+            <path d="M40 40L0 40M40 40L40 0"></path>
+          </g>
+          <use href="#sideJaliT" transform="translate(80 0) scale(-1 1)"></use>
+          <use href="#sideJaliT" transform="translate(0 80) scale(1 -1)"></use>
+          <use href="#sideJaliT" transform="translate(80 80) scale(-1 -1)"></use>
+        </pattern>
+        <linearGradient id="sideFade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"></stop><stop offset="0.5" stop-color="#fff" stop-opacity="1"></stop></linearGradient>
+        <mask id="sideMask"><rect width="100%" height="100%" fill="url(#sideFade)"></rect></mask>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#sideJali)" mask="url(#sideMask)"></rect>
+    </svg>
+  </div>
+  <div style="padding: 8px 12px 12px; background: var(--red); position: relative">
+    <sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}">
+      <div role="menu" aria-label="Switch profile" style="position: absolute; left: 12px; right: 12px; bottom: 64px; background: #fff; color: var(--ink); border-radius: 8px; box-shadow: 0 8px 24px rgba(26,37,48,.22); padding: 6px; z-index: 2">
+        <div style="font-size: 12px; color: var(--mut); padding: 6px 10px 4px">View AMS as</div>
+        <sc-for list="{{profiles}}" as="p" hint-placeholder-count="2">
+          <button role="menuitemradio" aria-checked="{{p.checked}}" onClick="{{p.pick}}" style="width: 100%; display: flex; align-items: center; gap: 10px; border: 0; background: {{p.bg}}; border-radius: 6px; padding: 8px 10px; font: inherit; text-align: left; cursor: pointer; color: var(--ink)">
+            <span style="flex: 1; line-height: 1.3"><span style="display: block; font-size: 13.5px; font-weight: 600">{{p.label}}</span><span style="display: block; font-size: 12px; color: var(--mut)">{{p.sub}}</span></span>
+            <sc-if value="{{p.on}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if>
+          </button>
+        </sc-for>
+        <div style="border-top: 1px solid var(--line); margin: 6px 0 0; padding: 6px 4px 2px"><a href="#" style="display: block; padding: 6px; font-size: 13px">Profile</a><a href="#" style="display: block; padding: 6px; font-size: 13px">Sign out</a></div>
+      </div>
+    </sc-if>
+    <button onClick="{{toggleMenu}}" aria-haspopup="menu" aria-expanded="{{menuOpen}}" style="width: 100%; display: flex; align-items: center; gap: 10px; padding: 10px; border: 0; border-top: 1px solid rgba(255,255,255,.22); background: transparent; color: #fff; font: inherit; text-align: left; cursor: pointer; border-radius: 0">
+      <span aria-hidden="true" style="width: 32px; height: 32px; border-radius: 6px; background: #fff; color: var(--red); display: grid; place-items: center; font-weight: 700; font-size: 12px; flex: 0 0 auto">{{initials}}</span>
+      <span style="flex: 1; min-width: 0; line-height: 1.25">
+        <span style="display: block; font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{student.name}}</span>
+        <span style="display: block; font-size: 12px; opacity: 0.88">{{roleLabel}}</span>
+      </span>
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9l4-4 4 4M8 15l4 4 4-4"></path></svg>
+    </button>
+  </div>
+</aside>
+<main style="flex: 999 1 560px; min-width: 0; padding: 28px 36px 56px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px; max-width: 1280px">
+
+  <header style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap">
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <h1 class="serif" style="margin: 0; font-size: 30px; line-height: 1.15; font-weight: 700; color: var(--blue)">{{d.date}}</h1>
+      <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 13.5px; color: var(--mut)">
+        <span><span style="color: var(--ink); font-weight: 600">{{d.term}}</span> · {{d.week}}</span>
+        <span role="img" aria-label="{{weeksLabel}}" style="display: inline-flex; gap: 2px">
+          <sc-for list="{{weeks}}" as="w" hint-placeholder-count="16"><span style="width: 10px; height: 6px; border-radius: 1px; background: {{w.bg}}"></span></sc-for>
+        </span>
+      </div>
+    </div>
+    <a class="btn" href="Timetable.dc.html">Weekly timetable</a>
+  </header>
+
+  <div class="g12">
+
+    <section aria-labelledby="h-needs" class="card s7" style="display: flex; flex-direction: column">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; padding: 18px 22px 10px">
+        <h2 id="h-needs" class="h2">Needs your attention</h2>
+        <span style="font-size: 12.5px; color: var(--mut)">{{needsCount}}</span>
+      </div>
+      <ul style="list-style: none; margin: 0; padding: 0 22px 8px">
+        <sc-for list="{{needs}}" as="t" hint-placeholder-count="4">
+          <li style="display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 4px 16px; align-items: center; padding: 13px 0; border-top: 1px solid var(--line)">
+            <div style="min-width: 0">
+              <a href="#" style="font-size: 14.5px; font-weight: {{t.weight}}; color: {{t.titleColor}}">{{t.title}}</a>
+              <div style="font-size: 12.5px; color: var(--mut)">{{t.meta}}</div>
+            </div>
+            <span style="display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 8px; border-radius: 4px; font-size: 12px; font-weight: 600; white-space: nowrap; background: {{t.bg}}; color: {{t.fg}}">{{t.status}}</span>
+          </li>
+        </sc-for>
+      </ul>
+      <div style="margin-top: auto; padding: 14px 22px 18px; border-top: 1px solid var(--line); display: flex; align-items: center; gap: 14px; flex-wrap: wrap">
+        <a class="btn btn-p" href="#">{{d.primaryAction}}</a>
+        <span style="font-size: 12.5px; color: var(--mut)">{{d.primaryHint}}</span>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-today" class="card s5">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; padding: 18px 22px 6px">
+        <h2 id="h-today" class="h2">Today</h2>
+        <a class="btn btn-sm" href="Timetable.dc.html">Open Timetable</a>
+      </div>
+      <ol style="list-style: none; margin: 0; padding: 4px 22px 16px">
+        <sc-for list="{{today}}" as="c" hint-placeholder-count="3">
+          <li style="display: grid; grid-template-columns: 52px minmax(0,1fr); gap: 12px; padding: 11px 0; border-top: {{c.rule}}; opacity: {{c.opacity}}">
+            <div style="line-height: 1.3">
+              <div style="font-size: 14.5px; font-weight: 600">{{c.start}}</div>
+              <div style="font-size: 12px; color: var(--mut)">{{c.end}}</div>
+            </div>
+            <div style="min-width: 0; padding-left: 12px; border-left: 2px solid {{c.bar}}">
+              <div style="display: flex; justify-content: space-between; gap: 8px; align-items: baseline">
+                <span class="mono" style="font-size: 12px; color: var(--mut)">{{c.code}} · {{c.kind}}</span>
+                <span style="font-size: 12px; font-weight: 600; color: {{c.statusColor}}; white-space: nowrap">{{c.status}}</span>
+              </div>
+              <div style="font-size: 14.5px; font-weight: 600">{{c.title}}</div>
+              <div style="font-size: 12.5px; color: var(--mut)">{{c.room}} · {{c.faculty}}</div>
+            </div>
+          </li>
+        </sc-for>
+      </ol>
+    </section>
+
+    <section aria-labelledby="h-courses" class="card s12" style="overflow: hidden">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; padding: 18px 22px 12px; gap: 16px; flex-wrap: wrap">
+        <h2 id="h-courses" class="h2">This term's courses</h2>
+        <span style="font-size: 12.5px; color: var(--mut)">Each course allows 3 absences without documentation; after that, the instructor's policy applies.</span>
+      </div>
+      <div style="overflow-x: auto">
+        <table style="width: 100%; border-collapse: collapse; min-width: 860px">
+          <thead>
+            <tr style="text-align: left; font-size: 12.5px; color: var(--mut)">
+              <th scope="col" style="font-weight: 500; padding: 8px 22px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--sunk)">Course</th>
+              <th scope="col" style="font-weight: 500; padding: 8px 14px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--sunk)">Next class</th>
+              <th scope="col" style="font-weight: 500; padding: 8px 14px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--sunk); width: 300px">Attendance</th>
+              <th scope="col" style="font-weight: 500; padding: 8px 22px 8px 14px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--sunk)">Mid-semester feedback</th>
+            </tr>
+          </thead>
+          <tbody>
+            <sc-for list="{{courses}}" as="c" hint-placeholder-count="5">
+              <tr class="trow" style="border-bottom: 1px solid var(--line)">
+                <th scope="row" style="padding: 13px 22px; text-align: left; font-weight: 400; vertical-align: middle">
+                  <div style="display: flex; align-items: baseline; gap: 10px">
+                    <span class="mono" style="font-size: 12px; color: var(--mut); flex: 0 0 72px">{{c.code}}</span>
+                    <span style="min-width: 0">
+                      <span style="display: block; font-size: 14.5px; font-weight: 600; color: var(--ink)">{{c.title}}</span>
+                      <span style="display: block; font-size: 12.5px; color: var(--mut)">{{c.faculty}}</span>
+                    </span>
+                  </div>
+                </th>
+                <td style="padding: 13px 14px; vertical-align: middle; white-space: nowrap; font-size: 13.5px"><span style="font-weight: 600">{{c.next}}</span><div style="font-size: 12.5px; color: var(--mut)">{{c.room}}</div></td>
+                <td style="padding: 13px 14px; vertical-align: middle">
+                  <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 6px">
+                    <span style="font-size: 14px; font-weight: 700; color: var(--ink)">{{c.pct}}</span>
+                    <span style="font-size: 12.5px; color: {{c.absColor}}; white-space: nowrap">{{c.attended}}</span>
+                  </div>
+                  <div role="progressbar" aria-label="{{c.absLabel}}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{c.pctNum}}" style="height: 8px; border-radius: 4px; background: var(--sunk); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden">
+                    <div style="height: 100%; width: {{c.pctWidth}}; background: {{c.barColor}}; border-radius: 4px"></div>
+                  </div>
+                </td>
+                <td style="padding: 13px 22px 13px 14px; vertical-align: middle; font-size: 13px">
+                  <sc-if value="{{c.fbDone}}" hint-placeholder-val="{{ true }}"><span style="color: var(--mut)">Submitted</span></sc-if>
+                  <sc-if value="{{c.fbOpen}}" hint-placeholder-val="{{ false }}"><a href="#" style="font-weight: 600">Fill now</a></sc-if>
+                </td>
+              </tr>
+            </sc-for>
+          </tbody>
+        </table>
+      </div>
+      <div style="display: flex; gap: 20px; padding: 12px 22px; font-size: 12.5px; color: var(--mut); flex-wrap: wrap; align-items: center">
+        <span>Attendance = classes attended (present or late) out of classes marked so far.</span>
+        <a class="btn btn-sm" href="#" style="margin-left: auto">Open Attendance</a>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-reg" class="card s4" style="padding: 18px 22px; display: flex; flex-direction: column; gap: 12px">
+      <h2 id="h-reg" class="h2">Registration</h2>
+      <ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column">
+        <sc-for list="{{reg}}" as="r" hint-placeholder-count="3">
+          <li style="display: grid; grid-template-columns: 14px minmax(0,1fr); gap: 12px">
+            <div aria-hidden="true" style="display: flex; flex-direction: column; align-items: center">
+              <span style="width: 10px; height: 10px; margin-top: 5px; border-radius: 2px; background: {{r.dot}}; border: 1.5px solid {{r.dotBorder}}; box-sizing: border-box"></span>
+              <span style="width: 1.5px; flex: 1; background: {{r.line}}"></span>
+            </div>
+            <div style="padding-bottom: 14px">
+              <div style="font-size: 14px; font-weight: 600">{{r.title}}</div>
+              <div style="font-size: 12.5px; color: var(--mut)">{{r.when}}</div>
+            </div>
+          </li>
+        </sc-for>
+      </ol>
+      <div style="margin-top: auto; display: flex; gap: 10px; flex-wrap: wrap"><a class="btn" href="Catalogue.dc.html">Open Registration</a><a class="btn" href="Catalogue.dc.html">Course Catalogue</a></div>
+    </section>
+
+    <section aria-labelledby="h-prog" class="card s4" style="padding: 18px 22px; display: flex; flex-direction: column; gap: 14px">
+      <div style="display: flex; justify-content: space-between; align-items: baseline">
+        <h2 id="h-prog" class="h2">Grades &amp; degree</h2>
+        <sc-if value="{{revealed}}" hint-placeholder-val="{{ false }}"><button class="btn" onClick="{{toggle}}" style="height: 28px; font-size: 12.5px; padding: 0 10px">Hide</button></sc-if>
+      </div>
+      <div style="position: relative; border-radius: 6px; overflow: hidden">
+        <div style="display: flex; gap: 28px; padding: 6px 0 10px" aria-hidden="{{veiled}}">
+          <div><div style="font-size: 30px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1">{{d.student.cgpa}}</div><div style="font-size: 12.5px; color: var(--mut)">CGPA</div></div>
+          <div><div style="font-size: 30px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1">{{d.student.lastGpa}}</div><div style="font-size: 12.5px; color: var(--mut)">Last term GPA</div></div>
+        </div>
+        <sc-if value="{{veiled}}" hint-placeholder-val="{{ true }}">
+          <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: var(--surface)">
+            <svg aria-hidden="true" width="100%" height="100%" style="position: absolute; inset: 0">
+              <defs><pattern id="veilP" width="22" height="22" patternUnits="userSpaceOnUse" viewBox="0 0 40 40">
+          <g fill="none" stroke="rgba(196,18,47,0.55)" stroke-width="1.3" stroke-linejoin="round">
+            <rect x="12" y="12" width="16" height="16"></rect>
+            <rect x="12" y="12" width="16" height="16" transform="rotate(45 20 20)"></rect>
+            <rect x="-8" y="-8" width="16" height="16"></rect><rect x="32" y="-8" width="16" height="16"></rect><rect x="-8" y="32" width="16" height="16"></rect><rect x="32" y="32" width="16" height="16"></rect>
+            <rect x="-8" y="-8" width="16" height="16" transform="rotate(45 0 0)"></rect><rect x="32" y="-8" width="16" height="16" transform="rotate(45 40 0)"></rect><rect x="-8" y="32" width="16" height="16" transform="rotate(45 0 40)"></rect><rect x="32" y="32" width="16" height="16" transform="rotate(45 40 40)"></rect>
+            <path d="M20 0v5.9M20 34.1V40M0 20h5.9M34.1 20H40"></path>
+            <circle cx="20" cy="20" r="3"></circle>
+          </g>
+        </pattern></defs>
+              <rect width="100%" height="100%" fill="url(#veilP)"></rect>
+            </svg>
+            <button class="btn" onClick="{{toggle}}" style="position: relative; height: 32px; font-size: 13px">Show grades</button>
+          </div>
+        </sc-if>
+      </div>
+      <dl style="margin: 0; display: grid; grid-template-columns: 1fr auto; gap: 8px 12px; font-size: 13px; padding-top: 12px; border-top: 1px solid var(--line)">
+        <dt style="color: var(--mut)">Credits counted</dt><dd style="margin: 0; font-weight: 600">{{d.student.credits}}</dd>
+        <dt style="color: var(--mut)">Programme declaration</dt><dd style="margin: 0; font-weight: 600; text-align: right">{{d.student.major}}</dd>
+      </dl>
+      <a class="btn" href="#" style="margin-top: auto; align-self: flex-start">Open Grades</a>
+    </section>
+
+    <section aria-labelledby="h-spaces" class="card s4" style="padding: 18px 22px; display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px">
+        <h2 id="h-spaces" class="h2">Space Booking</h2>
+        <span style="font-size: 12.5px; color: var(--mut); white-space: nowrap">{{spacesNow}}</span>
+      </div>
+      <ul style="list-style: none; margin: 0; padding: 0">
+        <sc-for list="{{spaces}}" as="s" hint-placeholder-count="4">
+          <li style="display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 2px 12px; padding: 9px 0; border-top: 1px solid var(--line); align-items: center">
+            <span style="min-width: 0"><span style="display: block; font-size: 13.5px; font-weight: 600">{{s.name}}</span><span style="display: block; font-size: 12px; color: var(--mut)">{{s.where}}</span></span>
+            <span style="display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 8px; border-radius: 4px; font-size: 12px; font-weight: 600; white-space: nowrap; background: {{s.bg}}; color: {{s.fg}}"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 2px; background: {{s.dot}}; border: {{s.dotBorder}}; box-sizing: border-box"></span>{{s.status}}</span>
+          </li>
+        </sc-for>
+      </ul>
+      <a class="btn" href="Spaces.dc.html" style="margin-top: auto; align-self: flex-start">View all spaces</a>
+    </section>
+
+    <section aria-labelledby="h-news" class="s7" style="display: flex; flex-direction: column">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; padding: 0 2px 8px">
+        <h2 id="h-news" class="h2">Announcements</h2>
+        <a class="btn btn-sm" href="#">Open Campus</a>
+      </div>
+      <ul style="list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line)">
+        <sc-for list="{{d.news}}" as="n" hint-placeholder-count="3">
+          <li style="padding: 12px 2px; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 64px minmax(0,1fr); gap: 14px">
+            <span style="font-size: 12.5px; color: var(--mut); padding-top: 2px">{{n.date}}</span>
+            <div><a href="#" style="font-size: 14px; font-weight: 600; color: var(--ink)">{{n.title}}</a><div style="font-size: 12.5px; color: var(--mut)">{{n.from}}</div></div>
+          </li>
+        </sc-for>
+      </ul>
+    </section>
+
+    <section aria-labelledby="h-req" class="s5" style="display: flex; flex-direction: column">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; padding: 0 2px 8px">
+        <h2 id="h-req" class="h2">Your requests</h2>
+        <a class="btn btn-sm" href="#">Open Requests</a>
+      </div>
+      <ul style="list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line)">
+        <sc-for list="{{d.requests}}" as="q" hint-placeholder-count="3">
+          <li style="padding: 12px 2px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 16px; align-items: center">
+            <div style="min-width: 0"><div style="font-size: 14px; font-weight: 600">{{q.title}}</div><div style="font-size: 12.5px; color: var(--mut)">{{q.meta}}</div></div>
+            <span style="font-size: 12.5px; font-weight: 600; color: {{q.fg}}; white-space: nowrap">{{q.status}}</span>
+          </li>
+        </sc-for>
+      </ul>
+    </section>
+
+  </div>
+</main></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"data": {"editor": "enum", "options": ["Sample", "Placeholders"], "default": "Sample"}, "$preview": {"width": 1440, "height": 1460}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var ACTIVE = 'today'; var BADGE = (((this.props.data ?? 'Sample') === 'Sample') ? '3' : false); var STUDENT = (((this.props.data ?? 'Sample') === 'Sample') ? { name: 'Aanya Sharma', id: '1020250417' } : { name: 'Student Name', id: '0000000000' });
+
+    var self = this;
+    var st = this.state || {};
+    var ICON = {
+      today: 'M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z',
+      schedule: 'M4 5h16v15H4zM4 9h16M8 3v4M16 3v4M8 13h3M13 13h3M8 16.5h3',
+      attendance: 'M4 6h4v4H4zM10 6h4v4h-4zM16 6h4v4h-4zM4 14h4v4H4zM10 14h4v4h-4zM16 14l4 4M20 14l-4 4',
+      courses: 'M4 4.5A1.5 1.5 0 0 1 5.5 3H20v15H5.5A1.5 1.5 0 0 0 4 19.5zM4 19.5A1.5 1.5 0 0 0 5.5 21H20v-3',
+      registration: 'M12 8v8M8 12h8M4 4h16v16H4z',
+      grades: 'M4 20V10M10 20V4M16 20v-7M22 20H2',
+      requests: 'M4 4h16v12H8l-4 4zM8 9h8M8 12h5',
+      spaces: 'M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6',
+      profile: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0'
+    };
+    var NAV = [['today', 'Today', 'Main.dc.html'], ['schedule', 'Schedule', 'Timetable.dc.html'], ['attendance', 'Attendance', '#'], ['courses', 'Courses', '#'], ['registration', 'Registration', 'Catalogue.dc.html'], ['grades', 'Grades & degree', '#'], ['requests', 'Requests & help', '#'], ['spaces', 'Space Booking', 'Spaces.dc.html'], ['profile', 'Profile', '#']];
+    var role = st.role || 'student';
+    var nav = NAV.map(function (n) {
+      var on = n[0] === ACTIVE;
+      var badge = (n[0] === 'today' && BADGE) ? BADGE : false;
+      return { label: n[1], href: n[2], icon: ICON[n[0]], cls: on ? 'nav nav-on' : 'nav', current: on ? 'page' : 'false', badge: badge, badgeBg: on ? 'var(--red)' : '#fff', badgeFg: on ? '#fff' : 'var(--red)' };
+    });
+    var profiles = [
+      { id: 'student', label: 'Student', sub: 'UG 2025 · Computer Science' },
+      { id: 'ta', label: 'Teaching staff', sub: 'UGTA · CS-1101, Monsoon 2026' }
+    ].map(function (p) {
+      var on = p.id === role;
+      return Object.assign({}, p, { on: on, checked: on ? 'true' : 'false', bg: on ? 'var(--sunk)' : 'transparent', pick: function () { self.setState({ role: p.id, menuOpen: false }); } });
+    });
+    var shell = {
+      nav: nav, profiles: profiles,
+      menuOpen: !!st.menuOpen,
+      toggleMenu: function () { self.setState({ menuOpen: !st.menuOpen }); },
+      roleLabel: role === 'ta' ? 'Teaching staff view' : 'Student view',
+      student: STUDENT,
+      initials: STUDENT.name.split(' ').map(function (s) { return s.charAt(0); }).join('').slice(0, 2).toUpperCase()
+    };
+    var revealed = !!st.revealed;
+    var sample = (this.props.data ?? 'Sample') === 'Sample';
+    var P = {
+      date: 'Day, DD Month', term: 'Term YYYY', week: 'Week NN of NN', weekNow: 0, weekTotal: 16,
+      student: { name: 'Student Name', id: '0000000000', cgpa: '0.00', credits: '00', lastGpa: '0.00', major: 'Declared major' },
+      primaryAction: 'Primary action', primaryHint: 'Why this is the next step',
+      spaces: [0, 1, 2, 3].map(function (i) { return { name: 'Room name', where: 'Building · capacity N', open: i % 2 === 0, status: i % 2 === 0 ? 'Open until HH:MM' : 'Booked until HH:MM' }; }),
+      needs: [
+        { title: 'Task title', meta: 'Detail · due DD Mon', kind: 'todo', status: 'Status' },
+        { title: 'Task title', meta: 'Detail · due DD Mon', kind: 'check', status: 'Status' },
+        { title: 'Task title', meta: 'Detail · opens DD Mon', kind: 'later', status: 'Status' },
+        { title: 'Task title', meta: 'Detail', kind: 'done', status: 'Done' }
+      ],
+      courses: [0, 1, 2, 3, 4].map(function () { return { code: 'DEPT-0000', title: 'Course title', faculty: 'Faculty name', next: 'Day HH:MM', room: 'Building · Room', s: '', fb: 'open', ph: true }; }),
+      today: [
+        { start: 'HH:MM', end: 'HH:MM', code: 'DEPT-0000', kind: 'Lecture', title: 'Course title', room: 'Building · Room', faculty: 'Faculty name', st: 'done', status: 'Done' },
+        { start: 'HH:MM', end: 'HH:MM', code: 'DEPT-0000', kind: 'Lecture', title: 'Course title', room: 'Building · Room', faculty: 'Faculty name', st: 'next', status: 'In N min' },
+        { start: 'HH:MM', end: 'HH:MM', code: 'DEPT-0000', kind: 'Discussion', title: 'Course title', room: 'Building · Room', faculty: 'TF name', st: 'later', status: 'Later' }
+      ],
+      reg: [
+        { title: 'Registration step', when: 'Date · in N days', st: 'next' },
+        { title: 'Registration step', when: 'Date · in N days', st: 'later' },
+        { title: 'Registration step', when: 'Date · in N days', st: 'later' }
+      ],
+      news: [0, 1, 2].map(function () { return { title: 'Announcement subject', from: 'Sending office', date: 'DD Mon' }; }),
+      requests: [0, 1, 2].map(function () { return { title: 'Request type', meta: 'Reference · raised DD Mon', status: 'Status', fg: 'var(--mut)' }; })
+    };
+
+    var S = {
+      date: 'Thursday, 19 November', term: 'Monsoon 2026', week: 'week 13 of 16', weekNow: 13, weekTotal: 16,
+      student: { name: 'Aanya Sharma', id: '1020250417', cgpa: '3.41', credits: '46', lastGpa: '3.52', major: 'Computer Science' },
+      primaryAction: 'Fill mid-semester feedback',
+      primaryHint: '2 courses left · closes Tue 24 Nov',
+      spaces: [
+        { name: 'AC-02 · 210', where: 'Academic Block 2 · seats 40', open: true, status: 'Open until 11:40' },
+        { name: 'AC-04 · Seminar Room 3', where: 'Academic Block 4 · seats 24', open: false, status: 'Booked until 14:00' },
+        { name: 'Library Group Study 2', where: 'Library, 1st floor · seats 8', open: true, status: 'Open until 18:00' },
+        { name: 'Amphitheatre', where: 'Central lawns · seats 200', open: true, status: 'Open until 17:30' }
+      ],
+      needs: [
+        { title: 'Mid-semester feedback for 2 courses', meta: 'FC-0306, CS-2203 · closes Tue 24 Nov', kind: 'todo', status: 'To do' },
+        { title: 'ECO-1001: 4 absences recorded', meta: 'Past the 3 undocumented absences · read the instructor’s policy', kind: 'check', status: 'Check' },
+        { title: 'Drop Course request window', meta: 'Optional · closes Sat 28 Nov', kind: 'later', status: 'Closes 28 Nov' },
+        { title: 'Provide your ABC ID', meta: 'Received 3 Sep', kind: 'done', status: 'Done' }
+      ],
+      courses: [
+        { code: 'FC-0306', title: 'Mind and Behaviour', faculty: 'Prof. M. Das', next: 'Today 11:40', room: 'AC-02 · 210', s: 'PPPAPPPPPPPPLPPPPPPPPPPP', fb: 'open' },
+        { code: 'ECO-1001', title: 'Introduction to Economics', faculty: 'Prof. T. Banerjee', next: 'Today 15:10', room: 'AC-01 · 004', s: 'PPAPPAPPPAPPPPLPPAPPPPP', fb: 'done' },
+        { code: 'CS-2203', title: 'Discrete Mathematics', faculty: 'Prof. K. Menon', next: 'Fri 10:10', room: 'AC-04 · 102', s: 'PPPPPPPPPPPPPPPPPPPPPPP', fb: 'open' },
+        { code: 'CS-2201', title: 'Data Structures and Algorithms', faculty: 'Prof. R. Iyer', next: 'Mon 08:30', room: 'AC-04 · 105', s: 'PPPPPPLPPPAPPPPPPPPPPPPP', fb: 'done' },
+        { code: 'ENT-2103', title: 'Venture Design Studio', faculty: 'Prof. S. Kapoor', next: 'Tue 13:30', room: 'AC-03 · 301', s: 'PPPPLPPPAPPPPPPPPPPPPPP', fb: 'done' }
+      ],
+      today: [
+        { start: '08:30', end: '10:00', code: 'CS-2201', kind: 'Lecture', title: 'Data Structures and Algorithms', room: 'AC-04 · 105', faculty: 'Prof. R. Iyer', st: 'done', status: 'Done' },
+        { start: '11:40', end: '13:10', code: 'FC-0306', kind: 'Lecture', title: 'Mind and Behaviour', room: 'AC-02 · 210', faculty: 'Prof. M. Das', st: 'next', status: 'In 25 min' },
+        { start: '15:10', end: '16:40', code: 'ECO-1001', kind: 'Discussion', title: 'Introduction to Economics', room: 'AC-01 · 004', faculty: 'TF: N. Rao', st: 'later', status: 'Later' }
+      ],
+      reg: [
+        { title: 'Drop Course request closes', when: 'Sat 28 Nov · in 9 days', st: 'next' },
+        { title: 'Spring 2027 preregistration opens', when: 'Wed 2 Dec · in 13 days', st: 'later' },
+        { title: 'Spring 2027 Course Catalogue', when: 'Live now · browse before preregistration', st: 'later' }
+      ],
+      news: [
+        { title: 'Spring 2027 Course Catalogue is now live', from: 'Office of Academic Affairs', date: '18 Nov' },
+        { title: 'Library hours extended through examinations', from: 'HDFC Library', date: '17 Nov' },
+        { title: 'Weekend shuttle timings revised', from: 'Campus updates', date: '15 Nov' }
+      ],
+      requests: [
+        { title: 'Room AC not cooling', meta: 'Service request SR-20418 · raised 16 Nov', status: 'In progress', fg: 'var(--warn)' },
+        { title: 'Extended exam time', meta: 'Academic accommodation · Monsoon 2026', status: 'Approved', fg: 'var(--ok)' },
+        { title: 'Office hours, Prof. K. Menon', meta: 'Fri 20 Nov, 16:00 · AC-04 · 312', status: 'Booked', fg: 'var(--ok)' }
+      ]
+    };
+
+    var d = sample ? S : P;
+
+    var weeks = [];
+    for (var w = 1; w <= d.weekTotal; w++) {
+      weeks.push({ bg: w < d.weekNow ? 'var(--red)' : (w === d.weekNow ? 'var(--blue)' : 'var(--misty)') });
+    }
+
+    var needsStyle = {
+      todo: { bg: 'var(--todo-bg)', fg: 'var(--blue)', weight: '600', titleColor: 'var(--ink)' },
+      check: { bg: 'var(--warn-bg)', fg: 'var(--warn)', weight: '600', titleColor: 'var(--ink)' },
+      later: { bg: 'var(--sunk)', fg: 'var(--mut)', weight: '600', titleColor: 'var(--ink)' },
+      done: { bg: 'transparent', fg: 'var(--mut)', weight: '400', titleColor: 'var(--mut)' }
+    };
+    var needs = d.needs.map(function (t) { return Object.assign({}, t, needsStyle[t.kind]); });
+    var open = d.needs.filter(function (t) { return t.kind !== 'done'; }).length;
+
+    var courses = d.courses.map(function (c) {
+      var t = { P: 0, L: 0, A: 0 };
+      c.s.split('').forEach(function (ch) { if (t[ch] !== undefined) t[ch]++; });
+      var marked = t.P + t.L + t.A;
+      var over = Math.max(0, t.A - 3);
+      var pctNum = marked ? Math.round(((t.P + t.L) / marked) * 1000) / 10 : 0;
+      return {
+        code: c.code, title: c.title, faculty: c.faculty, next: c.next, room: c.room,
+        pct: c.ph ? '00.0%' : pctNum.toFixed(1) + '%',
+        pctNum: c.ph ? 0 : pctNum,
+        pctWidth: (c.ph ? 0 : pctNum) + '%',
+        barColor: over ? 'var(--warn)' : 'var(--blue)',
+        absColor: over ? 'var(--warn)' : 'var(--mut)',
+        absLabel: c.ph ? 'Attendance placeholder' : ('Attendance ' + pctNum.toFixed(1) + ' percent, ' + (t.P + t.L) + ' of ' + marked + ' classes'),
+        attended: c.ph ? 'N of N classes · N absent' : ((t.P + t.L) + ' of ' + marked + ' classes · ' + t.A + ' absent' + (over ? ', policy applies' : '')),
+        fbDone: c.fb === 'done', fbOpen: c.fb === 'open'
+      };
+    });
+
+    var today = d.today.map(function (c, i) {
+      var next = c.st === 'next', done = c.st === 'done';
+      return Object.assign({}, c, {
+        opacity: done ? '0.6' : '1',
+        bar: next ? 'var(--red)' : 'var(--line)',
+        statusColor: next ? 'var(--red)' : 'var(--mut)',
+        rule: i === 0 ? '0' : '1px solid var(--line)'
+      });
+    });
+
+    var reg = d.reg.map(function (r, i, arr) {
+      var next = r.st === 'next';
+      return Object.assign({}, r, { dot: next ? 'var(--red)' : 'var(--surface)', dotBorder: next ? 'var(--red)' : 'var(--ctl)', line: i === arr.length - 1 ? 'transparent' : 'var(--line)' });
+    });
+
+
+    return Object.assign(shell, {
+      d: d, weeks: weeks,
+      weeksLabel: d.term + ', ' + d.week,
+      needs: needs, needsCount: sample ? open + ' open' : 'N open',
+      courses: courses, today: today, reg: reg,
+      spaces: d.spaces.map(function (s) { return Object.assign({}, s, { bg: s.open ? '#E7F2EA' : 'var(--sunk)', fg: s.open ? 'var(--ok)' : 'var(--mut)', dot: s.open ? 'var(--ok)' : 'transparent', dotBorder: s.open ? '0' : '1.5px solid var(--ctl)' }); }),
+      spacesNow: sample ? 'Now, 11:15' : 'Now, HH:MM',
+      revealed: revealed, veiled: !revealed,
+      toggle: function () { self.setState({ revealed: !revealed }); }
+    });
+  }
+}
+</script>
+</body>
+</html>
