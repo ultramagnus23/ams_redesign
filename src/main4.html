@@ -1,0 +1,219 @@
+<main style="flex: 999 1 560px; min-width: 0; padding: 28px 36px 56px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px; max-width: 1280px">
+
+  <header style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap">
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <h1 class="serif" style="margin: 0; font-size: 30px; line-height: 1.15; font-weight: 700; color: var(--blue)">{{d.date}}</h1>
+      <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 13.5px; color: var(--mut)">
+        <span><span style="color: var(--ink); font-weight: 600">{{d.term}}</span> · {{d.week}}</span>
+        <span role="img" aria-label="{{weeksLabel}}" style="display: inline-flex; gap: 2px">
+          <sc-for list="{{weeks}}" as="w" hint-placeholder-count="16"><span style="width: 10px; height: 6px; border-radius: 1px; background: {{w.bg}}"></span></sc-for>
+        </span>
+      </div>
+    </div>
+    <a class="btn" href="Timetable.dc.html">Weekly timetable</a>
+  </header>
+
+  <div class="g12">
+
+    <section aria-labelledby="h-needs" class="card s7" style="display: flex; flex-direction: column">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; padding: 18px 22px 10px">
+        <h2 id="h-needs" class="h2">Needs your attention</h2>
+        <span style="font-size: 12.5px; color: var(--mut)">{{needsCount}}</span>
+      </div>
+      <ul style="list-style: none; margin: 0; padding: 0 22px 8px">
+        <sc-for list="{{needs}}" as="t" hint-placeholder-count="4">
+          <li style="display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 4px 16px; align-items: center; padding: 13px 0; border-top: 1px solid var(--line)">
+            <div style="min-width: 0">
+              <a href="#" style="font-size: 14.5px; font-weight: {{t.weight}}; color: {{t.titleColor}}">{{t.title}}</a>
+              <div style="font-size: 12.5px; color: var(--mut)">{{t.meta}}</div>
+            </div>
+            <span style="display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 8px; border-radius: 4px; font-size: 12px; font-weight: 600; white-space: nowrap; background: {{t.bg}}; color: {{t.fg}}">{{t.status}}</span>
+          </li>
+        </sc-for>
+      </ul>
+      <div style="margin-top: auto; padding: 14px 22px 18px; border-top: 1px solid var(--line); display: flex; align-items: center; gap: 14px; flex-wrap: wrap">
+        <a class="btn btn-p" href="#">{{d.primaryAction}}</a>
+        <span style="font-size: 12.5px; color: var(--mut)">{{d.primaryHint}}</span>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-today" class="card s5">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; padding: 18px 22px 6px">
+        <h2 id="h-today" class="h2">Today</h2>
+        <a class="btn btn-sm" href="Timetable.dc.html">Open Timetable</a>
+      </div>
+      <ol style="list-style: none; margin: 0; padding: 4px 22px 16px">
+        <sc-for list="{{today}}" as="c" hint-placeholder-count="3">
+          <li style="display: grid; grid-template-columns: 52px minmax(0,1fr); gap: 12px; padding: 11px 0; border-top: {{c.rule}}; opacity: {{c.opacity}}">
+            <div style="line-height: 1.3">
+              <div style="font-size: 14.5px; font-weight: 600">{{c.start}}</div>
+              <div style="font-size: 12px; color: var(--mut)">{{c.end}}</div>
+            </div>
+            <div style="min-width: 0; padding-left: 12px; border-left: 2px solid {{c.bar}}">
+              <div style="display: flex; justify-content: space-between; gap: 8px; align-items: baseline">
+                <span class="mono" style="font-size: 12px; color: var(--mut)">{{c.code}} · {{c.kind}}</span>
+                <span style="font-size: 12px; font-weight: 600; color: {{c.statusColor}}; white-space: nowrap">{{c.status}}</span>
+              </div>
+              <div style="font-size: 14.5px; font-weight: 600">{{c.title}}</div>
+              <div style="font-size: 12.5px; color: var(--mut)">{{c.room}} · {{c.faculty}}</div>
+            </div>
+          </li>
+        </sc-for>
+      </ol>
+    </section>
+
+    <section aria-labelledby="h-courses" class="card s12" style="overflow: hidden">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; padding: 18px 22px 12px; gap: 16px; flex-wrap: wrap">
+        <h2 id="h-courses" class="h2">This term's courses</h2>
+        <span style="font-size: 12.5px; color: var(--mut)">Each course allows 3 absences without documentation; after that, the instructor's policy applies.</span>
+      </div>
+      <div style="overflow-x: auto">
+        <table style="width: 100%; border-collapse: collapse; min-width: 860px">
+          <thead>
+            <tr style="text-align: left; font-size: 12.5px; color: var(--mut)">
+              <th scope="col" style="font-weight: 500; padding: 8px 22px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--sunk)">Course</th>
+              <th scope="col" style="font-weight: 500; padding: 8px 14px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--sunk)">Next class</th>
+              <th scope="col" style="font-weight: 500; padding: 8px 14px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--sunk); width: 300px">Attendance</th>
+              <th scope="col" style="font-weight: 500; padding: 8px 22px 8px 14px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--sunk)">Mid-semester feedback</th>
+            </tr>
+          </thead>
+          <tbody>
+            <sc-for list="{{courses}}" as="c" hint-placeholder-count="5">
+              <tr class="trow" style="border-bottom: 1px solid var(--line)">
+                <th scope="row" style="padding: 13px 22px; text-align: left; font-weight: 400; vertical-align: middle">
+                  <div style="display: flex; align-items: baseline; gap: 10px">
+                    <span class="mono" style="font-size: 12px; color: var(--mut); flex: 0 0 72px">{{c.code}}</span>
+                    <span style="min-width: 0">
+                      <span style="display: block; font-size: 14.5px; font-weight: 600; color: var(--ink)">{{c.title}}</span>
+                      <span style="display: block; font-size: 12.5px; color: var(--mut)">{{c.faculty}}</span>
+                    </span>
+                  </div>
+                </th>
+                <td style="padding: 13px 14px; vertical-align: middle; white-space: nowrap; font-size: 13.5px"><span style="font-weight: 600">{{c.next}}</span><div style="font-size: 12.5px; color: var(--mut)">{{c.room}}</div></td>
+                <td style="padding: 13px 14px; vertical-align: middle">
+                  <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 6px">
+                    <span style="font-size: 14px; font-weight: 700; color: var(--ink)">{{c.pct}}</span>
+                    <span style="font-size: 12.5px; color: {{c.absColor}}; white-space: nowrap">{{c.attended}}</span>
+                  </div>
+                  <div role="progressbar" aria-label="{{c.absLabel}}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{c.pctNum}}" style="height: 8px; border-radius: 4px; background: var(--sunk); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden">
+                    <div style="height: 100%; width: {{c.pctWidth}}; background: {{c.barColor}}; border-radius: 4px"></div>
+                  </div>
+                </td>
+                <td style="padding: 13px 22px 13px 14px; vertical-align: middle; font-size: 13px">
+                  <sc-if value="{{c.fbDone}}" hint-placeholder-val="{{ true }}"><span style="color: var(--mut)">Submitted</span></sc-if>
+                  <sc-if value="{{c.fbOpen}}" hint-placeholder-val="{{ false }}"><a href="#" style="font-weight: 600">Fill now</a></sc-if>
+                </td>
+              </tr>
+            </sc-for>
+          </tbody>
+        </table>
+      </div>
+      <div style="display: flex; gap: 20px; padding: 12px 22px; font-size: 12.5px; color: var(--mut); flex-wrap: wrap; align-items: center">
+        <span>Attendance = classes attended (present or late) out of classes marked so far.</span>
+        <a class="btn btn-sm" href="#" style="margin-left: auto">Open Attendance</a>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-reg" class="card s4" style="padding: 18px 22px; display: flex; flex-direction: column; gap: 12px">
+      <h2 id="h-reg" class="h2">Registration</h2>
+      <ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column">
+        <sc-for list="{{reg}}" as="r" hint-placeholder-count="3">
+          <li style="display: grid; grid-template-columns: 14px minmax(0,1fr); gap: 12px">
+            <div aria-hidden="true" style="display: flex; flex-direction: column; align-items: center">
+              <span style="width: 10px; height: 10px; margin-top: 5px; border-radius: 2px; background: {{r.dot}}; border: 1.5px solid {{r.dotBorder}}; box-sizing: border-box"></span>
+              <span style="width: 1.5px; flex: 1; background: {{r.line}}"></span>
+            </div>
+            <div style="padding-bottom: 14px">
+              <div style="font-size: 14px; font-weight: 600">{{r.title}}</div>
+              <div style="font-size: 12.5px; color: var(--mut)">{{r.when}}</div>
+            </div>
+          </li>
+        </sc-for>
+      </ol>
+      <div style="margin-top: auto; display: flex; gap: 10px; flex-wrap: wrap"><a class="btn" href="Catalogue.dc.html">Open Registration</a><a class="btn" href="Catalogue.dc.html">Course Catalogue</a></div>
+    </section>
+
+    <section aria-labelledby="h-prog" class="card s4" style="padding: 18px 22px; display: flex; flex-direction: column; gap: 14px">
+      <div style="display: flex; justify-content: space-between; align-items: baseline">
+        <h2 id="h-prog" class="h2">Grades &amp; degree</h2>
+        <sc-if value="{{revealed}}" hint-placeholder-val="{{ false }}"><button class="btn" onClick="{{toggle}}" style="height: 28px; font-size: 12.5px; padding: 0 10px">Hide</button></sc-if>
+      </div>
+      <div style="position: relative; border-radius: 6px; overflow: hidden">
+        <div style="display: flex; gap: 28px; padding: 6px 0 10px" aria-hidden="{{veiled}}">
+          <div><div style="font-size: 30px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1">{{d.student.cgpa}}</div><div style="font-size: 12.5px; color: var(--mut)">CGPA</div></div>
+          <div><div style="font-size: 30px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1">{{d.student.lastGpa}}</div><div style="font-size: 12.5px; color: var(--mut)">Last term GPA</div></div>
+        </div>
+        <sc-if value="{{veiled}}" hint-placeholder-val="{{ true }}">
+          <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: var(--surface)">
+            <svg aria-hidden="true" width="100%" height="100%" style="position: absolute; inset: 0">
+              <defs><pattern id="veilP" width="22" height="22" patternUnits="userSpaceOnUse" viewBox="0 0 40 40">
+          <g fill="none" stroke="rgba(196,18,47,0.55)" stroke-width="1.3" stroke-linejoin="round">
+            <rect x="12" y="12" width="16" height="16"></rect>
+            <rect x="12" y="12" width="16" height="16" transform="rotate(45 20 20)"></rect>
+            <rect x="-8" y="-8" width="16" height="16"></rect><rect x="32" y="-8" width="16" height="16"></rect><rect x="-8" y="32" width="16" height="16"></rect><rect x="32" y="32" width="16" height="16"></rect>
+            <rect x="-8" y="-8" width="16" height="16" transform="rotate(45 0 0)"></rect><rect x="32" y="-8" width="16" height="16" transform="rotate(45 40 0)"></rect><rect x="-8" y="32" width="16" height="16" transform="rotate(45 0 40)"></rect><rect x="32" y="32" width="16" height="16" transform="rotate(45 40 40)"></rect>
+            <path d="M20 0v5.9M20 34.1V40M0 20h5.9M34.1 20H40"></path>
+            <circle cx="20" cy="20" r="3"></circle>
+          </g>
+        </pattern></defs>
+              <rect width="100%" height="100%" fill="url(#veilP)"></rect>
+            </svg>
+            <button class="btn" onClick="{{toggle}}" style="position: relative; height: 32px; font-size: 13px">Show grades</button>
+          </div>
+        </sc-if>
+      </div>
+      <dl style="margin: 0; display: grid; grid-template-columns: 1fr auto; gap: 8px 12px; font-size: 13px; padding-top: 12px; border-top: 1px solid var(--line)">
+        <dt style="color: var(--mut)">Credits counted</dt><dd style="margin: 0; font-weight: 600">{{d.student.credits}}</dd>
+        <dt style="color: var(--mut)">Programme declaration</dt><dd style="margin: 0; font-weight: 600; text-align: right">{{d.student.major}}</dd>
+      </dl>
+      <a class="btn" href="#" style="margin-top: auto; align-self: flex-start">Open Grades</a>
+    </section>
+
+    <section aria-labelledby="h-spaces" class="card s4" style="padding: 18px 22px; display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px">
+        <h2 id="h-spaces" class="h2">Space Booking</h2>
+        <span style="font-size: 12.5px; color: var(--mut); white-space: nowrap">{{spacesNow}}</span>
+      </div>
+      <ul style="list-style: none; margin: 0; padding: 0">
+        <sc-for list="{{spaces}}" as="s" hint-placeholder-count="4">
+          <li style="display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 2px 12px; padding: 9px 0; border-top: 1px solid var(--line); align-items: center">
+            <span style="min-width: 0"><span style="display: block; font-size: 13.5px; font-weight: 600">{{s.name}}</span><span style="display: block; font-size: 12px; color: var(--mut)">{{s.where}}</span></span>
+            <span style="display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 8px; border-radius: 4px; font-size: 12px; font-weight: 600; white-space: nowrap; background: {{s.bg}}; color: {{s.fg}}"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 2px; background: {{s.dot}}; border: {{s.dotBorder}}; box-sizing: border-box"></span>{{s.status}}</span>
+          </li>
+        </sc-for>
+      </ul>
+      <a class="btn" href="Spaces.dc.html" style="margin-top: auto; align-self: flex-start">View all spaces</a>
+    </section>
+
+    <section aria-labelledby="h-news" class="s7" style="display: flex; flex-direction: column">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; padding: 0 2px 8px">
+        <h2 id="h-news" class="h2">Announcements</h2>
+        <a class="btn btn-sm" href="#">Open Campus</a>
+      </div>
+      <ul style="list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line)">
+        <sc-for list="{{d.news}}" as="n" hint-placeholder-count="3">
+          <li style="padding: 12px 2px; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 64px minmax(0,1fr); gap: 14px">
+            <span style="font-size: 12.5px; color: var(--mut); padding-top: 2px">{{n.date}}</span>
+            <div><a href="#" style="font-size: 14px; font-weight: 600; color: var(--ink)">{{n.title}}</a><div style="font-size: 12.5px; color: var(--mut)">{{n.from}}</div></div>
+          </li>
+        </sc-for>
+      </ul>
+    </section>
+
+    <section aria-labelledby="h-req" class="s5" style="display: flex; flex-direction: column">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; padding: 0 2px 8px">
+        <h2 id="h-req" class="h2">Your requests</h2>
+        <a class="btn btn-sm" href="#">Open Requests</a>
+      </div>
+      <ul style="list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line)">
+        <sc-for list="{{d.requests}}" as="q" hint-placeholder-count="3">
+          <li style="padding: 12px 2px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 16px; align-items: center">
+            <div style="min-width: 0"><div style="font-size: 14px; font-weight: 600">{{q.title}}</div><div style="font-size: 12.5px; color: var(--mut)">{{q.meta}}</div></div>
+            <span style="font-size: 12.5px; font-weight: 600; color: {{q.fg}}; white-space: nowrap">{{q.status}}</span>
+          </li>
+        </sc-for>
+      </ul>
+    </section>
+
+  </div>
+</main>
