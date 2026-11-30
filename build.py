@@ -707,4 +707,6 @@ Space Booking is view only: no booking can be made from the dashboard.
 All names, courses, dates and numbers are sample data.'''
 d['noteOrder'] = ['t1', 'n1', 'n2', 'n3']
 json.dump(d, open(p, 'w'), indent=2)
+exec(open(os.path.join(HERE, 'src', 'extra_pages.py')).read())
+exec(open(os.path.join(HERE, 'src', 'site.py')).read())
 print('gen4 done')
