@@ -187,6 +187,6 @@
     var m = document.getElementById('main-content');
     if (m) m.focus({ preventScroll: true });
   });
-  if (!location.hash) history.replaceState(null, '', '#/today');
+  if (!location.hash) history.replaceState(null, '', '#today');
   draw(false);
 })();

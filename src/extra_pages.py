@@ -129,9 +129,9 @@ crs_main = HEADER % {'h1': 'Courses', 'sub': '{{term}} · {{count}} courses this
     </div>
   </section>
   <div style="display: flex; gap: 10px; flex-wrap: wrap">
-    <a class="btn" href="#/schedule">Weekly timetable</a>
-    <a class="btn" href="#/attendance">Attendance details</a>
-    <a class="btn" href="#/registration">Course Catalogue</a>
+    <a class="btn" href="#schedule">Weekly timetable</a>
+    <a class="btn" href="#attendance">Attendance details</a>
+    <a class="btn" href="#registration">Course Catalogue</a>
   </div>
 </main>
 '''

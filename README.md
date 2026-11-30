@@ -11,7 +11,7 @@ Frontend-only redesign of the Ashoka University AMS student dashboard, merged wi
 - `canvas.json`: board layout and reviewer notes
 
 ## Working prototype (single-page site)
-Open `index.html` in a browser. No server, no install, no dependencies. It is one page with a persistent sidebar and in-page navigation (hash routes such as `#/today`, `#/schedule`, `#/spaces`).
+Open `index.html` in a browser. No server, no install, no dependencies. It is one page with a persistent sidebar and in-page navigation (hash routes such as `#today`, `#schedule`, `#spaces`).
 
 - 11 views: Today, Schedule (weekly timetable and academic calendar), Attendance, Courses, Registration (course catalogue), Grades and degree, Requests and help, Space Booking (view only), Profile, Announcements.
 - Working parts: profile switch (Student / Teaching staff, kept across pages), "Find a page" search (press `/`), catalogue filters, search and expandable details, space filters, calendar filters, grades reveal.

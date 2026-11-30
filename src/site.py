@@ -36,16 +36,16 @@ for route, fname, d, title in PAGES:
 
     # links between pages become routes
     for f, r in ROUTE_OF.items():
-        tpl = tpl.replace('href="%s"' % f, 'href="#/%s"' % r)
-        js = js.replace("'%s'" % f, "'#/%s'" % r)
-    js = re.sub(r"\['(attendance|courses|grades|requests|profile)', '([^']*)', '#'\]", r"['\1', '\2', '#/\1']", js)
-    js = js.replace("['registration', 'Registration', '#/registration']", "['registration', 'Registration', '#/registration']")
+        tpl = tpl.replace('href="%s"' % f, 'href="#%s"' % r)
+        js = js.replace("'%s'" % f, "'#%s'" % r)
+    js = re.sub(r"\['(attendance|courses|grades|requests|profile)', '([^']*)', '#'\]", r"['\1', '\2', '#\1']", js)
+    js = js.replace("['registration', 'Registration', '#registration']", "['registration', 'Registration', '#registration']")
     # sidebar menu: Profile link
-    tpl = re.sub(r'<a href="#"([^>]*)>Profile</a>', r'<a href="#/profile"\1>Profile</a>', tpl)
+    tpl = re.sub(r'<a href="#"([^>]*)>Profile</a>', r'<a href="#profile"\1>Profile</a>', tpl)
     # buttons that used to be dead ends
     for label, rt in [('Open Attendance', 'attendance'), ('Open Grades', 'grades'), ('Open Requests', 'requests')]:
-        tpl = re.sub(r'(<a [^>]*?)href="#"([^>]*>\s*)' + label, r'\1href="#/%s"\2%s' % (rt, label), tpl)
-    tpl = re.sub(r'(<a [^>]*?)href="#"([^>]*>\s*)Open Campus', r'\1href="#/announcements"\2All announcements', tpl)
+        tpl = re.sub(r'(<a [^>]*?)href="#"([^>]*>\s*)' + label, r'\1href="#%s"\2%s' % (rt, label), tpl)
+    tpl = re.sub(r'(<a [^>]*?)href="#"([^>]*>\s*)Open Campus', r'\1href="#announcements"\2All announcements', tpl)
     js = js.replace("href: opts.href || '#'", "href: opts.href || '#'")
     # Calendar entry links that pointed at pages
     if route == 'registration':
